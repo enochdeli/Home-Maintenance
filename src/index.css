@@ -1,0 +1,71 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  
+  --color-brand-bg: #F9FAFB;
+  --color-brand-surface: #FFFFFF;
+  --color-brand-border: #E5E7EB;
+  --color-brand-text: #111827;
+  --color-brand-dim: #6B7280;
+  --color-brand-accent: #2563EB;
+  
+  --shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+  --shadow-soft: 0 4px 6px -1px rgba(17, 24, 39, 0.05), 0 2px 4px -2px rgba(17, 24, 39, 0.05);
+  --shadow-md: 0 10px 15px -3px rgba(17, 24, 39, 0.1), 0 4px 6px -4px rgba(17, 24, 39, 0.1);
+}
+
+@layer base {
+  body {
+    @apply antialiased bg-brand-bg text-brand-text font-sans selection:bg-brand-accent/10;
+  }
+  
+  h1, h2, h3, h4 {
+    @apply tracking-tight font-semibold text-brand-text;
+  }
+}
+
+/* Custom layout classes matching the theme */
+.panel {
+  @apply bg-brand-surface border border-brand-border rounded-[24px] shadow-soft flex flex-col overflow-hidden;
+}
+
+.panel-header {
+  @apply px-6 py-4 border-b border-brand-border flex justify-between items-center bg-gray-50/30;
+}
+
+.panel-header-title {
+  @apply text-[11px] font-bold uppercase tracking-widest text-brand-dim;
+}
+
+.list-item {
+  @apply px-6 py-4 border-b border-brand-border flex items-center justify-between last:border-b-0 hover:bg-gray-50/50 transition-colors cursor-pointer;
+}
+
+.btn-primary {
+  @apply bg-brand-text text-white px-6 py-2.5 rounded-xl text-sm font-semibold border-none cursor-pointer hover:bg-black transition-all active:scale-[0.98] shadow-sm;
+}
+
+.btn-secondary {
+  @apply bg-brand-surface text-brand-text px-6 py-2.5 rounded-xl text-sm font-semibold border border-brand-border cursor-pointer hover:bg-gray-50 transition-all active:scale-[0.98];
+}
+
+.tag {
+  @apply text-[10px] px-2.5 py-1 bg-brand-bg border border-brand-border rounded-lg text-brand-dim font-bold uppercase tracking-wider;
+}
+
+.input-field {
+  @apply bg-brand-surface border border-brand-border rounded-xl px-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-brand-accent/10 focus:border-brand-accent transition-all;
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 4px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  @apply bg-brand-border rounded-full hover:bg-brand-dim/30 transition-colors;
+}

@@ -1,0 +1,6 @@
+{
+  "name": "Sanctuary",
+  "description": "A smart home stewardship app that helps you maintain your living space with AI-driven diagnostics and expert guidance.",
+  "requestFramePermissions": ["camera"],
+  "majorCapabilities": []
+}
